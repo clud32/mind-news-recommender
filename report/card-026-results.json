@@ -1,0 +1,112 @@
+{
+  "experiment": "CARD-026",
+  "dataset": "MIND-large",
+  "split": "dev",
+  "task": "ranking within the original impression candidates",
+  "scoring": "Microsoft MIND scorer on labeled development data",
+  "models": {
+    "B": "CARD-023 candidate-aware baseline",
+    "PV": "B plus candidate content and separate title/history and abstract/history matching"
+  },
+  "evaluation_units": {
+    "valid_exposures": 376471,
+    "positions": 14085557,
+    "users": 255990,
+    "fallback": 11270,
+    "positive_clicks": 574845
+  },
+  "per_seed": [
+    {
+      "seed": 0,
+      "B": {
+        "AUC": 0.6585270903172856,
+        "MRR": 0.3209269784285897,
+        "nDCG@5": 0.3566163335095166,
+        "nDCG@10": 0.4173382402648488
+      },
+      "PV": {
+        "AUC": 0.6761904920442573,
+        "MRR": 0.3310328690592832,
+        "nDCG@5": 0.3658485842164852,
+        "nDCG@10": 0.42768644117824106
+      }
+    },
+    {
+      "seed": 1,
+      "B": {
+        "AUC": 0.6588231795144851,
+        "MRR": 0.32216126291145863,
+        "nDCG@5": 0.35766212481442544,
+        "nDCG@10": 0.4181577137704077
+      },
+      "PV": {
+        "AUC": 0.6736071350105827,
+        "MRR": 0.32873730273963137,
+        "nDCG@5": 0.36298337575996326,
+        "nDCG@10": 0.4250602493137687
+      }
+    },
+    {
+      "seed": 2,
+      "B": {
+        "AUC": 0.659127691192573,
+        "MRR": 0.32205344271332775,
+        "nDCG@5": 0.35764430633108196,
+        "nDCG@10": 0.4182872271988053
+      },
+      "PV": {
+        "AUC": 0.6742221931008068,
+        "MRR": 0.32870709578860546,
+        "nDCG@5": 0.36187771769788213,
+        "nDCG@10": 0.42451654896825464
+      }
+    }
+  ],
+  "means": {
+    "B": {
+      "AUC": 0.6588259870081146,
+      "MRR": 0.3217138946844587,
+      "nDCG@5": 0.35730758821834135,
+      "nDCG@10": 0.4179277270780206
+    },
+    "PV": {
+      "AUC": 0.6746732733852155,
+      "MRR": 0.3294924225291733,
+      "nDCG@5": 0.3635698925581102,
+      "nDCG@10": 0.42575441315342144
+    }
+  },
+  "paired_PV_minus_B": {
+    "AUC": {
+      "delta": 0.01584728637710083,
+      "paired_user_cluster_ci95": [
+        0.015401462126933208,
+        0.01630383347612233
+      ]
+    },
+    "MRR": {
+      "delta": 0.007778527844714681
+    },
+    "nDCG@5": {
+      "delta": 0.006262304339768654
+    },
+    "nDCG@10": {
+      "delta": 0.007826686075400753,
+      "paired_user_cluster_ci95": [
+        0.00731006712199408,
+        0.008352252915257933
+      ]
+    }
+  },
+  "bootstrap": {
+    "unit": "user",
+    "replicates": 2000,
+    "seed": 1101,
+    "seed_combination": "average the paired differences per impression before resampling users"
+  },
+  "source_payload_sha256_by_seed": {
+    "0": "d61b999ca13fb37b90682eefbac7b9c8847608e7796bf604ce12ca972283ee68",
+    "1": "13e3a8bad0b29378a1f8bce21fa1df766aaadd944254d017454f65f35577a475",
+    "2": "1aaa033a3006a3a1975fa50b1a5b148775ac626f06d148ece6d4ba8d75c1d00d"
+  }
+}
