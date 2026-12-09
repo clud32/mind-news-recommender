@@ -2,11 +2,17 @@
 
 用用户点击历史和新闻文本评估新闻推荐。在 MIND-small 上回放全库时序召回，在 MIND-large 上训练并评测给定候选的曝光内排序。
 
+## MIND-large 最终排序成绩
+
+在 376,471 条完整开发曝光上，最终模型经微软评分器复核，**AUC 为 0.70135**。在 Codabench 的 2,370,727 条隐藏测试曝光上，四次正式提交的 **AUC 从 0.64397 提高到 0.68286**，最终 **nDCG@10 为 0.42420**。
+
+[四次提交与模型改进](report/mind-large-results.md) · [机器可读成绩](report/mind-large-results.json) · [最终官方评分原件](report/official-test-1093726.zip)
+
 ## CARD-026 · 新闻内容与点击历史怎样影响排序？
 
 在 MIND-large 开发集的 **376,471 条曝光**上，以 CARD-023 候选感知排序器为基线，分别计算候选新闻的内容分、标题与历史标题的匹配分、摘要与历史摘要的匹配分。加入这些分数后，三个随机种子的平均 **AUC 从 0.65883 升至 0.67467**，**nDCG@10 从 0.41793 升至 0.42575**。AUC 配对增量为 **+0.01585**，按用户重采样的 95% 区间为 **[+0.01540, +0.01630]**。
 
-三颗种子的 AUC 均有提升。这里报告的是开发集成绩，CARD-026 的隐藏测试成绩待官方计分确认。[实验方法与分种子结果](report/card-026.md) · [机器可读汇总](report/card-026-results.json)
+三颗种子的 AUC 均有提升。表中的开发集均值汇总三个种子。锁定的种子 0 在隐藏测试取得 AUC 0.67363。[实验方法与分种子结果](report/card-026.md) · [机器可读汇总](report/card-026-results.json)
 
 ## MIND-large 官方测试首测
 
@@ -63,11 +69,11 @@ python -B tools/verify_g3_release.py
 预期输出包含以下两行。
 
 ```text
-OK: 81 file SHA-256 values and 29 published payloads
+OK: 86 file SHA-256 values and 29 published payloads
 OK: 402 recomputed indicators, 4 conclusions, 406 report citations
 ```
 
-命令核对 CARD-020 汇总文件的 SHA-256，并重算原 G3 快照的汇总结果。干净检出可直接运行。 [发布清单](release/MANIFEST.json)
+命令核对公开成绩文件和官方评分包的 SHA-256，并重算原 G3 快照的汇总结果。干净检出可直接运行。 [发布清单](release/MANIFEST.json)
 
 ## 推荐和评测流程
 
@@ -100,4 +106,4 @@ py -3.11 -m venv .venv
 
 完整重跑还需要自行取得 MIND-small train/dev，按[数据清单](data/MANIFEST.sha256)核对 Recommenders/MIND 发行版的 ZIP 和 TSV，再生成模型权重、FAISS 索引及逐曝光证据。取得数据需遵守 MIND 数据条款。该发行版与微软主页链接版本的 TSV 等价性待验证。
 
-仓库交付 **G3 脱敏离线快照**及 CARD-020 的历史回放汇总。原实验入口位于 [src](src/) 和 [configs](configs/)。原内部核验依赖登记簿和 Git 标签。重跑最终评测还需要本地微软评分器和模型检查点。完整重建验收、在线服务和 v1.0 发布属于后续里程碑。
+仓库交付 **G3 脱敏离线快照**、MIND-small 的召回实验，以及 MIND-large 的开发集和官方隐藏测试结果。原实验入口位于 [src](src/) 和 [configs](configs/)。原内部核验依赖登记簿和 Git 标签。重跑最终评测还需要本地微软评分器和模型检查点。完整重建验收、在线服务和 v1.0 发布属于后续里程碑。

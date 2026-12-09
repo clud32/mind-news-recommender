@@ -1,0 +1,28 @@
+{
+  "competition_id": 13967,
+  "phase_id": 23196,
+  "as_of": "2026-12-09",
+  "full_development": {
+    "impressions": 376471,
+    "selection": "Development set used during model selection and calibration.",
+    "scores": {
+      "AUC": 0.7013497641701133,
+      "MRR": 0.348822044910539,
+      "nDCG@10": 0.44737127736849464,
+      "nDCG@5": 0.3869762638165718
+    }
+  },
+  "official_test": {
+    "submission_id": 1093726,
+    "impressions": 2370727,
+    "scores": {
+      "AUC": 0.6828556550008351,
+      "MRR": 0.3365728991519467,
+      "nDCG@5": 0.36701404115946484,
+      "nDCG@10": 0.42419881709502016
+    },
+    "scoring_archive": "official-test-1093726.zip",
+    "scoring_archive_sha256": "4882fac77635e1781e9ca19c615df4af4c90b22ce535a41804eeee12f23eab71",
+    "prediction_zip_sha256": "f8fcc0f45bfa975bad1d674a02a172aaa55fd18a6f3e58dac3df938636fc386e"
+  }
+}
